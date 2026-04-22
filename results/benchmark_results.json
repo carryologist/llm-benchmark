@@ -1,0 +1,438 @@
+{
+  "timestamp": "2026-04-22T01:21:03.042539+00:00",
+  "prompt": "Build a Python command-line todo app with the following requirements:\n1. SQLite database for persistence\n2. Commands: add, list, complete, delete\n3. Each todo has: id, title, created_at, completed (boolean)\n4. Pretty-printed output with status indicators\n5. Error handling for invalid inputs\n6. Include a if __name__ == '__main__' block\nRespond with ONLY the Python code, no explanation.",
+  "results": [
+    {
+      "name": "Sonnet 4.6",
+      "model_id": "claude-sonnet-4-20250514",
+      "provider": "anthropic",
+      "type": "cloud",
+      "ttft_seconds": 0.871,
+      "total_seconds": 14.891,
+      "input_tokens": 105,
+      "output_tokens": 1461,
+      "tokens_per_second": 104.2,
+      "code_length_chars": 5001,
+      "code_length_lines": 149,
+      "error": null,
+      "validation": {
+        "syntax_valid": true,
+        "features": {
+          "sqlite": true,
+          "add": true,
+          "list": true,
+          "complete": true,
+          "delete": true,
+          "created_at": true,
+          "completed_field": true,
+          "error_handling": true,
+          "main_block": true,
+          "pretty_print": true
+        },
+        "features_score": 10,
+        "features_total": 10,
+        "functional_tests": {
+          "add_1": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "\u2705 Added todo #1: Buy groceries"
+          },
+          "add_2": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "\u2705 Added todo #2: Walk the dog"
+          },
+          "list_1": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "\ud83d\udccb Your Todos:\n------------------------------------------------------------\n\u25cb #1   [TODO] Buy groceries\n    \ud83d\udcc5 Created: 2026-04-22 01:21:55\n\u25cb #2   [TODO] Walk the dog\n    \ud83d\udcc5 Created: 2026-04-22 01:21:55\n------------------------------------------------------------\nTotal: 2 todos"
+          },
+          "complete_1": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "\u2705 Completed todo #1: Buy groceries"
+          },
+          "list_2": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "\ud83d\udccb Your Todos:\n------------------------------------------------------------\n\u2713 #1   [DONE] Buy groceries\n    \ud83d\udcc5 Created: 2026-04-22 01:21:55\n\u25cb #2   [TODO] Walk the dog\n    \ud83d\udcc5 Created: 2026-04-22 01:21:55\n------------------------------------------------------------\nTotal: 2 todos"
+          },
+          "delete_1": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "\ud83d\uddd1\ufe0f  Deleted todo #2: Walk the dog"
+          },
+          "list_3": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "\ud83d\udccb Your Todos:\n------------------------------------------------------------\n\u2713 #1   [DONE] Buy groceries\n    \ud83d\udcc5 Created: 2026-04-22 01:21:55\n------------------------------------------------------------\nTotal: 1 todos"
+          }
+        },
+        "functional_passed": 7,
+        "functional_total": 7,
+        "quality_score": 100
+      },
+      "score": 100
+    },
+    {
+      "name": "Opus 4.6",
+      "model_id": "claude-opus-4-20250514",
+      "provider": "anthropic",
+      "type": "cloud",
+      "ttft_seconds": 1.229,
+      "total_seconds": 19.058,
+      "input_tokens": 105,
+      "output_tokens": 1324,
+      "tokens_per_second": 74.3,
+      "code_length_chars": 4845,
+      "code_length_lines": 157,
+      "error": null,
+      "validation": {
+        "syntax_valid": true,
+        "features": {
+          "sqlite": true,
+          "add": true,
+          "list": true,
+          "complete": true,
+          "delete": true,
+          "created_at": true,
+          "completed_field": true,
+          "error_handling": true,
+          "main_block": true,
+          "pretty_print": true
+        },
+        "features_score": 10,
+        "features_total": 10,
+        "functional_tests": {
+          "add_1": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "\u2713 Added todo: 'Buy groceries'\n/tmp/llm_bench_ur1gahna/opus_4_6.py:29: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes\n  self.conn.execute("
+          },
+          "add_2": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "\u2713 Added todo: 'Walk the dog'\n/tmp/llm_bench_ur1gahna/opus_4_6.py:29: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes\n  self.conn.execute("
+          },
+          "list_1": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "============================================================\nTODO LIST\n============================================================\n\u25cb [2] Walk the dog\n   Created: 2026-04-22 01:21\n------------------------------------------------------------\n\u25cb [1] Buy groceries\n   Created: 2026-04-22 01:21\n------------------------------------------------------------"
+          },
+          "complete_1": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "\u2713 Completed todo 1"
+          },
+          "list_2": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "============================================================\nTODO LIST\n============================================================\n\u25cb [2] Walk the dog\n   Created: 2026-04-22 01:21\n------------------------------------------------------------\n\u2713 [1] Buy groceries\n   Created: 2026-04-22 01:21\n------------------------------------------------------------"
+          },
+          "delete_1": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "\u2713 Deleted todo 2"
+          },
+          "list_3": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "============================================================\nTODO LIST\n============================================================\n\u2713 [1] Buy groceries\n   Created: 2026-04-22 01:21\n------------------------------------------------------------"
+          }
+        },
+        "functional_passed": 7,
+        "functional_total": 7,
+        "quality_score": 100
+      },
+      "score": 100
+    },
+    {
+      "name": "Codestral 22B",
+      "model_id": "codestral:22b",
+      "provider": "ollama",
+      "type": "local",
+      "ttft_seconds": 15.811,
+      "total_seconds": 22.108,
+      "input_tokens": 109,
+      "output_tokens": 620,
+      "tokens_per_second": 98.5,
+      "code_length_chars": 2157,
+      "code_length_lines": 65,
+      "error": null,
+      "validation": {
+        "syntax_valid": true,
+        "features": {
+          "sqlite": true,
+          "add": true,
+          "list": true,
+          "complete": true,
+          "delete": true,
+          "created_at": true,
+          "completed_field": true,
+          "error_handling": true,
+          "main_block": true,
+          "pretty_print": true
+        },
+        "features_score": 10,
+        "features_total": 10,
+        "functional_tests": {
+          "add_1": {
+            "passed": false,
+            "exit_code": 1,
+            "output": "Enter a command (add, list, complete, delete): Traceback (most recent call last):\n  File \"/tmp/llm_bench_nnlmghks/codestral_22b.py\", line 44, in <module>\n    action = input(\"Enter a command (add, list, complete, delete): \")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: EOF when reading a line"
+          },
+          "add_2": {
+            "passed": false,
+            "exit_code": 1,
+            "output": "Enter a command (add, list, complete, delete): Traceback (most recent call last):\n  File \"/tmp/llm_bench_nnlmghks/codestral_22b.py\", line 44, in <module>\n    action = input(\"Enter a command (add, list, complete, delete): \")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: EOF when reading a line"
+          },
+          "list_1": {
+            "passed": false,
+            "exit_code": 1,
+            "output": "Enter a command (add, list, complete, delete): Traceback (most recent call last):\n  File \"/tmp/llm_bench_nnlmghks/codestral_22b.py\", line 44, in <module>\n    action = input(\"Enter a command (add, list, complete, delete): \")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: EOF when reading a line"
+          },
+          "complete_1": {
+            "passed": false,
+            "exit_code": 1,
+            "output": "Enter a command (add, list, complete, delete): Traceback (most recent call last):\n  File \"/tmp/llm_bench_nnlmghks/codestral_22b.py\", line 44, in <module>\n    action = input(\"Enter a command (add, list, complete, delete): \")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: EOF when reading a line"
+          },
+          "list_2": {
+            "passed": false,
+            "exit_code": 1,
+            "output": "Enter a command (add, list, complete, delete): Traceback (most recent call last):\n  File \"/tmp/llm_bench_nnlmghks/codestral_22b.py\", line 44, in <module>\n    action = input(\"Enter a command (add, list, complete, delete): \")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: EOF when reading a line"
+          },
+          "delete_1": {
+            "passed": false,
+            "exit_code": 1,
+            "output": "Enter a command (add, list, complete, delete): Traceback (most recent call last):\n  File \"/tmp/llm_bench_nnlmghks/codestral_22b.py\", line 44, in <module>\n    action = input(\"Enter a command (add, list, complete, delete): \")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: EOF when reading a line"
+          },
+          "list_3": {
+            "passed": false,
+            "exit_code": 1,
+            "output": "Enter a command (add, list, complete, delete): Traceback (most recent call last):\n  File \"/tmp/llm_bench_nnlmghks/codestral_22b.py\", line 44, in <module>\n    action = input(\"Enter a command (add, list, complete, delete): \")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: EOF when reading a line"
+          }
+        },
+        "functional_passed": 0,
+        "functional_total": 7,
+        "quality_score": 60
+      },
+      "score": 60
+    },
+    {
+      "name": "DeepSeek R1",
+      "model_id": "deepseek-r1:14b",
+      "provider": "ollama",
+      "type": "local",
+      "ttft_seconds": 11.737,
+      "total_seconds": 20.642,
+      "input_tokens": 94,
+      "output_tokens": 1707,
+      "tokens_per_second": 191.7,
+      "code_length_chars": 4930,
+      "code_length_lines": 156,
+      "error": null,
+      "validation": {
+        "syntax_valid": true,
+        "features": {
+          "sqlite": true,
+          "add": true,
+          "list": true,
+          "complete": true,
+          "delete": true,
+          "created_at": true,
+          "completed_field": true,
+          "error_handling": true,
+          "main_block": true,
+          "pretty_print": true
+        },
+        "features_score": 10,
+        "features_total": 10,
+        "functional_tests": {
+          "add_1": {
+            "passed": false,
+            "exit_code": 1,
+            "output": "Todo App Menu:\n               ---\nadd - Add a new todo      \nlist - List all todos     \ncomplete [id] - Complete a todo\ndelete [id] - Delete a todo\nexit - Exit the application\n\n\nEnter command: Traceback (most recent call last):\n  File \"/tmp/llm_bench_wm05fu1r/deepseek_r1.py\", line 156, in <module>\n    main()\n  File \"/tmp/llm_bench_wm05fu1r/deepseek_r1.py\", line 123, in main\n    cmd = input(\"Enter command: \").strip().lower()\n          ^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: EOF when reading a line"
+          },
+          "add_2": {
+            "passed": false,
+            "exit_code": 1,
+            "output": "Todo App Menu:\n               ---\nadd - Add a new todo      \nlist - List all todos     \ncomplete [id] - Complete a todo\ndelete [id] - Delete a todo\nexit - Exit the application\n\n\nEnter command: Traceback (most recent call last):\n  File \"/tmp/llm_bench_wm05fu1r/deepseek_r1.py\", line 156, in <module>\n    main()\n  File \"/tmp/llm_bench_wm05fu1r/deepseek_r1.py\", line 123, in main\n    cmd = input(\"Enter command: \").strip().lower()\n          ^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: EOF when reading a line"
+          },
+          "list_1": {
+            "passed": false,
+            "exit_code": 1,
+            "output": "Todo App Menu:\n               ---\nadd - Add a new todo      \nlist - List all todos     \ncomplete [id] - Complete a todo\ndelete [id] - Delete a todo\nexit - Exit the application\n\n\nEnter command: Traceback (most recent call last):\n  File \"/tmp/llm_bench_wm05fu1r/deepseek_r1.py\", line 156, in <module>\n    main()\n  File \"/tmp/llm_bench_wm05fu1r/deepseek_r1.py\", line 123, in main\n    cmd = input(\"Enter command: \").strip().lower()\n          ^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: EOF when reading a line"
+          },
+          "complete_1": {
+            "passed": false,
+            "exit_code": 1,
+            "output": "Todo App Menu:\n               ---\nadd - Add a new todo      \nlist - List all todos     \ncomplete [id] - Complete a todo\ndelete [id] - Delete a todo\nexit - Exit the application\n\n\nEnter command: Traceback (most recent call last):\n  File \"/tmp/llm_bench_wm05fu1r/deepseek_r1.py\", line 156, in <module>\n    main()\n  File \"/tmp/llm_bench_wm05fu1r/deepseek_r1.py\", line 123, in main\n    cmd = input(\"Enter command: \").strip().lower()\n          ^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: EOF when reading a line"
+          },
+          "list_2": {
+            "passed": false,
+            "exit_code": 1,
+            "output": "Todo App Menu:\n               ---\nadd - Add a new todo      \nlist - List all todos     \ncomplete [id] - Complete a todo\ndelete [id] - Delete a todo\nexit - Exit the application\n\n\nEnter command: Traceback (most recent call last):\n  File \"/tmp/llm_bench_wm05fu1r/deepseek_r1.py\", line 156, in <module>\n    main()\n  File \"/tmp/llm_bench_wm05fu1r/deepseek_r1.py\", line 123, in main\n    cmd = input(\"Enter command: \").strip().lower()\n          ^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: EOF when reading a line"
+          },
+          "delete_1": {
+            "passed": false,
+            "exit_code": 1,
+            "output": "Todo App Menu:\n               ---\nadd - Add a new todo      \nlist - List all todos     \ncomplete [id] - Complete a todo\ndelete [id] - Delete a todo\nexit - Exit the application\n\n\nEnter command: Traceback (most recent call last):\n  File \"/tmp/llm_bench_wm05fu1r/deepseek_r1.py\", line 156, in <module>\n    main()\n  File \"/tmp/llm_bench_wm05fu1r/deepseek_r1.py\", line 123, in main\n    cmd = input(\"Enter command: \").strip().lower()\n          ^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: EOF when reading a line"
+          },
+          "list_3": {
+            "passed": false,
+            "exit_code": 1,
+            "output": "Todo App Menu:\n               ---\nadd - Add a new todo      \nlist - List all todos     \ncomplete [id] - Complete a todo\ndelete [id] - Delete a todo\nexit - Exit the application\n\n\nEnter command: Traceback (most recent call last):\n  File \"/tmp/llm_bench_wm05fu1r/deepseek_r1.py\", line 156, in <module>\n    main()\n  File \"/tmp/llm_bench_wm05fu1r/deepseek_r1.py\", line 123, in main\n    cmd = input(\"Enter command: \").strip().lower()\n          ^^^^^^^^^^^^^^^^^^^^^^^^\nEOFError: EOF when reading a line"
+          }
+        },
+        "functional_passed": 0,
+        "functional_total": 7,
+        "quality_score": 60
+      },
+      "score": 60
+    },
+    {
+      "name": "Devstral",
+      "model_id": "devstral:latest",
+      "provider": "ollama",
+      "type": "local",
+      "ttft_seconds": 2.238,
+      "total_seconds": 10.256,
+      "input_tokens": 1318,
+      "output_tokens": 723,
+      "tokens_per_second": 90.2,
+      "code_length_chars": 2897,
+      "code_length_lines": 99,
+      "error": null,
+      "validation": {
+        "syntax_valid": true,
+        "features": {
+          "sqlite": true,
+          "add": true,
+          "list": true,
+          "complete": true,
+          "delete": true,
+          "created_at": true,
+          "completed_field": true,
+          "error_handling": true,
+          "main_block": true,
+          "pretty_print": true
+        },
+        "features_score": 10,
+        "features_total": 10,
+        "functional_tests": {
+          "add_1": {
+            "passed": true,
+            "exit_code": 0,
+            "output": ""
+          },
+          "add_2": {
+            "passed": true,
+            "exit_code": 0,
+            "output": ""
+          },
+          "list_1": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "1   [ ] Buy groceries (created at: 2026-04-22 01:21:56)\n2   [ ] Walk the dog (created at: 2026-04-22 01:21:56)"
+          },
+          "complete_1": {
+            "passed": true,
+            "exit_code": 0,
+            "output": ""
+          },
+          "list_2": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "2   [ ] Walk the dog (created at: 2026-04-22 01:21:56)\n1   [x] Buy groceries (created at: 2026-04-22 01:21:56)"
+          },
+          "delete_1": {
+            "passed": true,
+            "exit_code": 0,
+            "output": ""
+          },
+          "list_3": {
+            "passed": true,
+            "exit_code": 0,
+            "output": "1   [x] Buy groceries (created at: 2026-04-22 01:21:56)"
+          }
+        },
+        "functional_passed": 7,
+        "functional_total": 7,
+        "quality_score": 100
+      },
+      "score": 100
+    },
+    {
+      "name": "Qwen 3.5B",
+      "model_id": "qwen3.5:35b-a3b",
+      "provider": "ollama",
+      "type": "local",
+      "ttft_seconds": 28.2,
+      "total_seconds": 30.912,
+      "input_tokens": 103,
+      "output_tokens": 4096,
+      "tokens_per_second": 1510.2,
+      "code_length_chars": 1657,
+      "code_length_lines": 57,
+      "error": null,
+      "validation": {
+        "syntax_valid": false,
+        "features": {
+          "sqlite": true,
+          "add": true,
+          "list": true,
+          "complete": false,
+          "delete": false,
+          "created_at": true,
+          "completed_field": true,
+          "error_handling": true,
+          "main_block": false,
+          "pretty_print": true
+        },
+        "features_score": 7,
+        "features_total": 10,
+        "functional_tests": {
+          "add_1": {
+            "passed": false,
+            "exit_code": -1,
+            "output": "skipped (syntax error)"
+          },
+          "add_2": {
+            "passed": false,
+            "exit_code": -1,
+            "output": "skipped (syntax error)"
+          },
+          "list_1": {
+            "passed": false,
+            "exit_code": -1,
+            "output": "skipped (syntax error)"
+          },
+          "complete_1": {
+            "passed": false,
+            "exit_code": -1,
+            "output": "skipped (syntax error)"
+          },
+          "list_2": {
+            "passed": false,
+            "exit_code": -1,
+            "output": "skipped (syntax error)"
+          },
+          "delete_1": {
+            "passed": false,
+            "exit_code": -1,
+            "output": "skipped (syntax error)"
+          },
+          "list_3": {
+            "passed": false,
+            "exit_code": -1,
+            "output": "skipped (syntax error)"
+          }
+        },
+        "functional_passed": 0,
+        "functional_total": 7,
+        "quality_score": 28
+      },
+      "score": 28
+    }
+  ]
+}
