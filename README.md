@@ -1,6 +1,6 @@
 # LLM Benchmark — Local vs Cloud Model Showdown
 
-A head-to-head benchmark comparing cloud LLMs (Anthropic) against locally-hosted models (Ollama) on a real coding task: generating a complete Python CLI todo app with SQLite persistence.
+A head-to-head benchmark comparing cloud LLMs (Anthropic, DeepSeek) against locally-hosted models (Ollama) on a real coding task: generating a complete Python CLI todo app with SQLite persistence.
 
 Each model receives the same prompt, and the output is scored on **10 static feature checks** and **7 functional tests** (the code is actually executed). Quality score is on a 0–100 scale.
 
@@ -10,6 +10,8 @@ Each model receives the same prompt, and the output is scored on **10 static fea
 |-------|----------|------|------------|
 | Claude Sonnet 4.6 | Anthropic API | Cloud | — |
 | Claude Opus 4.6 | Anthropic API | Cloud | — |
+| DeepSeek V4-Flash | DeepSeek API | Cloud | 284B total, 13B active (MoE) |
+| DeepSeek V4-Pro | DeepSeek API | Cloud | 1.6T total, 49B active (MoE) |
 | Codestral 22B | Ollama | Local | 22B |
 | DeepSeek R1 14B | Ollama | Local | 14B |
 | Devstral | Ollama | Local | — |
@@ -55,6 +57,7 @@ ollama pull qwen3.5:35b-a3b
 
 ```bash
 export ANTHROPIC_API_KEY="your-key-here"
+export DEEPSEEK_API_KEY="your-key-here"
 ```
 
 ### Run the Benchmark

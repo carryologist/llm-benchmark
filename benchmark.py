@@ -2,12 +2,13 @@
 """
 LLM Benchmark — Todo App
 =========================
-Tests 6 LLM models (Anthropic cloud + Ollama local) on the same coding prompt,
-measuring TTFT, total generation time, token counts, and tokens/second.
+Tests LLM models (Anthropic cloud + DeepSeek cloud + Ollama local) on the same
+coding prompt, measuring TTFT, total generation time, token counts, and tokens/second.
 
 Usage:
     pip install anthropic openai
     export ANTHROPIC_API_KEY="sk-..."
+    export DEEPSEEK_API_KEY="sk-..."
     python3 benchmark.py
 """
 
@@ -33,6 +34,18 @@ MODELS = [
         "name": "Opus 4.6",
         "provider": "anthropic",
         "model_id": "claude-opus-4-20250514",
+        "type": "cloud",
+    },
+    {
+        "name": "DS V4-Flash",
+        "provider": "deepseek",
+        "model_id": "deepseek-v4-flash",
+        "type": "cloud",
+    },
+    {
+        "name": "DS V4-Pro",
+        "provider": "deepseek",
+        "model_id": "deepseek-v4-pro",
         "type": "cloud",
     },
     {
@@ -73,6 +86,7 @@ PROMPT = (
 )
 
 OLLAMA_BASE_URL = "http://172.17.0.1:11434/v1"
+DEEPSEEK_BASE_URL = "https://api.deepseek.com"
 RESULTS_DIR = Path(__file__).parent / "results"
 WARMUP_SECONDS = 5  # pause between models so Ollama can swap
 
@@ -263,6 +277,74 @@ def benchmark_anthropic(model: dict) -> dict:
     }
 
 
+def benchmark_deepseek(model: dict) -> dict:
+    """
+    Stream a completion from DeepSeek via their OpenAI-compatible API.
+    Strips <think>...</think> reasoning blocks from V4 models.
+    """
+    from openai import OpenAI
+
+    api_key = os.environ.get("DEEPSEEK_API_KEY")
+    if not api_key:
+        raise RuntimeError("DEEPSEEK_API_KEY environment variable is not set")
+
+    client = OpenAI(
+        base_url=DEEPSEEK_BASE_URL,
+        api_key=api_key,
+    )
+
+    full_text = ""
+    ttft: float | None = None
+    input_tokens = 0
+    output_tokens = 0
+    usage_found = False
+
+    t_start = time.perf_counter()
+
+    stream = client.chat.completions.create(
+        model=model["model_id"],
+        messages=[{"role": "user", "content": PROMPT}],
+        max_tokens=4096,
+        stream=True,
+        stream_options={"include_usage": True},
+    )
+
+    for chunk in stream:
+        if chunk.usage is not None:
+            input_tokens = chunk.usage.prompt_tokens or 0
+            output_tokens = chunk.usage.completion_tokens or 0
+            usage_found = True
+
+        if chunk.choices:
+            delta = chunk.choices[0].delta
+            if delta and delta.content:
+                if ttft is None:
+                    ttft = time.perf_counter() - t_start
+                full_text += delta.content
+
+    t_end = time.perf_counter()
+    total_seconds = t_end - t_start
+
+    if ttft is None:
+        ttft = total_seconds
+
+    if not usage_found:
+        output_tokens = max(1, len(full_text) // 4)
+        input_tokens = max(1, len(PROMPT) // 4)
+
+    generation_time = total_seconds - ttft if total_seconds > ttft else total_seconds
+    tokens_per_second = output_tokens / generation_time if generation_time > 0 else 0.0
+
+    return {
+        "full_text": full_text,
+        "ttft_seconds": round(ttft, 3),
+        "total_seconds": round(total_seconds, 3),
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "tokens_per_second": round(tokens_per_second, 1),
+    }
+
+
 def benchmark_ollama(model: dict) -> dict:
     """
     Stream a completion from Ollama via the OpenAI-compatible API.
@@ -356,6 +438,8 @@ def run_benchmark() -> None:
         try:
             if provider == "anthropic":
                 raw = benchmark_anthropic(model)
+            elif provider == "deepseek":
+                raw = benchmark_deepseek(model)
             elif provider == "ollama":
                 raw = benchmark_ollama(model)
             else:
@@ -363,10 +447,10 @@ def run_benchmark() -> None:
 
             full_text = raw["full_text"]
 
-            # Strip thinking tags (DeepSeek R1)
+            # Strip thinking tags (DeepSeek R1 and V4 models)
             thinking_text = ""
             cleaned_text = full_text
-            if "deepseek" in model["model_id"].lower():
+            if "deepseek" in model["model_id"].lower() or provider == "deepseek":
                 cleaned_text, thinking_text = strip_think_tags(full_text)
 
             # Strip markdown code fences
